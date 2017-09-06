@@ -2,7 +2,7 @@
 
 ## A little bit on terminals
 
-When you normally interact with a terminal, it is in what's called cooked mode. This means that the terminal is somewhat smart, and handles stuff like C-s, C-q, C-c and what not. When we want to write a terminal ourselves, we want to be able to handle these control-characters our selves. This is why we want to put the terminal in raw-mode. In raw-mode, the terminal doesn't help us much, and we need to control everything, from cursor movement to handling the control characters. I couldn't find a way to set the terminal in raw-mode from Clojurescript, so I
+When you normally interact with a terminal, it is in what's called cooked mode. This means that the terminal is somewhat smart, and handles stuff like `C-s`, `C-q`, `C-c` and what not. When we want to write a terminal ourselves, we want to be able to handle these control-characters our selves. This is why we want to put the terminal in raw-mode. In raw-mode, the terminal doesn't help us much, and we need to control everything, from cursor movement to handling the control characters. I couldn't find a way to set the terminal in raw-mode from Clojurescript, so I
 did that in the `run.sh` script. This might just be possible if you choose to implement this using `lumo` instead of `planck`.
 
 ## The data structure
@@ -33,4 +33,8 @@ There is a small trick to this, and that is that since our terminal is in raw-mo
 ## Handle input
 
 Handle input is the meat of the editor, at least at this point in its life. It reads one character at the time, 
-switches on that character, and updates state accordingly, except if our character is C-q, on which we exit the editor. It might be wise, if you're doing this on your own, to start by implementing the exit bit.
+switches on that character, and updates state accordingly, except if our character is `C-q`, on which we exit the editor. It might be wise, if you're doing this on your own, to start by implementing the exit bit.
+
+## Some final thoughts
+
+Looking at how this whole thing is implemented, a lot of the logic is implemented using pure functions. All the functions containing difficult logic are pure, and would be easily tested either with generative or example based testing. Also, since these functions are pure, the core logic of the editor remains unchanged even if we were to rewrite this to run as a Gui-app or even in the browser.
